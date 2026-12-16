@@ -156,20 +156,21 @@ def gps_coverage(activity: ET.Element) -> float:
 #
 # The multiple is measured, not chosen — and the measurement has moved.
 #
-# **It originally read "none exceeds it", and eight of twenty-six now do**, with
-# maximum intervals of 5, 5, 9, 10, 25, 74, 89 and 247 s against a 1 s median.
+# **It originally read "none exceeds it", and eleven of twenty-nine now do**, with
+# maximum intervals of 4, 5, 5, 5, 9, 10, 25, 74, 89, 247 and 427 s, every one of
+# them against a 1 s median.
 # That is not the threshold failing: every one of those is a real break in
 # recording, which is exactly what this exists to find. What is false is the
 # claim that the constant "reproduces the corpus exactly", which was true of
 # twenty files and stopped being true as the corpus grew.
 #
 # Three remains right, but the clearance that justified it is gone (2026-09-17).
-# Seventeen of twenty-seven files top out at exactly 3 s — four of them against a
+# Seventeen of twenty-nine files top out at exactly 3 s — four of them against a
 # 2 s median, where 3 s is not a gap at all — and that is the recorder's ordinary
 # jitter, which must not be called a break. The claim that followed, "nothing in
 # the corpus lands between 3 and 5 s", was true of twenty-six files and is now
 # false: an hour of 5-a-side football sampled at 1 Hz tops out at 4 s, landing
-# squarely in the void, and two files sit at 5 s.
+# squarely in the void, and three files sit at 5 s.
 #
 # The threshold survives on its behaviour rather than on its margin. That 4 s
 # interval is one of 3579 and carries the file to a 0.1% gap fraction, so nothing

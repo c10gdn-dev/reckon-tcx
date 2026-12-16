@@ -70,8 +70,8 @@ MIN_GPS_COVERAGE = 0.80
 #
 # The old figures — "all nine complete tracks, the highest 0.9943" — do not
 # reproduce (2026-09-17), because "complete" was never defined. Read strictly as
-# gps_coverage == 100%, twenty-seven files give eight such tracks and the highest
-# factor among them is 0.9898; 0.9943 belongs to a file whose coverage is not
+# gps_coverage == 100%, twenty-nine files give eleven such tracks and the highest
+# factor below the bound is 0.9898; 0.9943 belongs to a file whose coverage is not
 # 100%. Stated with the definition attached so the next re-read can check it.
 MAX_CREDIBLE_FACTOR = 1.005
 
@@ -79,17 +79,20 @@ MAX_CREDIBLE_FACTOR = 1.005
 # the result says so. Distance survives a gap — the stream chords straight across
 # it — so this warns and never refuses.
 #
-# The void it was justified inside has been occupied (2026-09-17). The comment
-# read "nothing has been seen between 1.2% and 47.5%", which was true of twenty
-# files. Two now sit at 9.3% and 9.2% — a 247 s break and an 89 s one, both
-# against a 1 s median — so the threshold no longer separates a cluster from a
-# lone outlier. It warns on both, which is correct: those are real breaks in
-# recording, which is what this exists to find.
+# The void it was justified inside has been occupied twice over. The comment read
+# "nothing has been seen between 1.2% and 47.5%", which was true of twenty files.
+# Four files now exceed 5% — 9.2%, 9.3%, 32.9% and 47.5% — so the threshold no
+# longer separates a cluster from a lone outlier, and the 32.9% one (added 2026-12-16,
+# eleven gaps, the longest 427 s) sits in the middle of what was once empty. It
+# warns on all four, which is correct: those are real breaks in recording, which
+# is what this exists to find.
 #
 # What is gone is the order-of-magnitude clearance either side. 5% now has files
 # 4 points above it and the benign cases a few points below, so it is an
 # ordinary judgement rather than a wide one. It still never refuses — the stream
-# chords across a gap, so distance survives and only shape is lost.
+# chords across a gap, so distance survives and only shape is lost. The 427 s
+# file is the proof rather than the exception: its factor is 0.9421, so the
+# correction scales *down*, which no amount of chording can make unsafe.
 MAX_GAP_FRACTION = 0.05
 
 # How much of an activity's own duration may fall outside the recorded track
@@ -100,7 +103,7 @@ MAX_GAP_FRACTION = 0.05
 # the middle is chorded across, while time before the first trackpoint is simply
 # absent from the stream. They are free to diverge.
 #
-# Measured, like the gap threshold. Twenty-four of the twenty-seven corpus files
+# Measured, like the gap threshold. Twenty-six of the twenty-nine corpus files
 # leave 3.0% or less unrecorded, most of them under 1%, and the largest of those
 # exceptions are 12.1% and 25.0% — files whose track really does start late. A
 # watch that takes a minute to find the sky on an hour-long run lands at 1.7%, so
